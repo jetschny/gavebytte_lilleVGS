@@ -26,6 +26,12 @@ create table if not exists public.offers (
 create index if not exists offers_gift_idx on public.offers(gift_id);
 
 -- 2) Row-level security (honour system: anyone with the link can read/add) --
+-- Newer Supabase projects don't expose new tables automatically, so grant table access
+-- explicitly; the policies below still decide which rows and changes are allowed.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update on public.gifts  to anon, authenticated;
+grant select, insert, update on public.offers to anon, authenticated;
+
 alter table public.gifts  enable row level security;
 alter table public.offers enable row level security;
 
